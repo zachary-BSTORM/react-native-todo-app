@@ -1,7 +1,7 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useEffect, useState } from "react";
 import { User } from "../model/user.model";
-import  authService  from "../services/authService";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import authService from "../services/authService";
 
 
 interface AuthContextType {
@@ -24,40 +24,56 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
     useEffect(()=> {
         const checkAuth = async () => {
+            try {
             const user = await AsyncStorage.getItem('user');
             if(user) {
                 setIsAuthenticated(true);
                 setUser(JSON.parse(user));
             }
+            } catch (error) {
+                throw error;
+            }
         };
         checkAuth();
     },[])
     const login = async (username: string, password: string) => {
-
+        try {
         const user = await authService.login(username, password);
-        console.log(user);
-        
 
         setIsAuthenticated(true);
         setUser( user );
+        } catch (error) {
+            throw error;
+        }
     };
 
     const register = async (username: string, password: string, email: string) => {
-
+        try {
         const user = await authService.register(username, password, email);
 
         setIsAuthenticated(true);
         setUser( user );
+        } catch (error) {
+            throw error;
+        }
     };
 
     const logout = () => {
+        try {
         setIsAuthenticated(false);
         setUser(null);
         authService.logout();
+        } catch (error) {
+            throw error;
+        }
     };  
 
     const setUserContext = (user: User) => {
-        setUser(user);
+        try {
+            setUser(user);
+        } catch (error) {
+            console.error("Error setUserContext AuthContext :", error);
+        }
     }
 
     return (

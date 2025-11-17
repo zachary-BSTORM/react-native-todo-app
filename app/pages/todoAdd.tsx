@@ -1,10 +1,11 @@
-import { TextInput,Text, View,Button } from "react-native";
-import { useState } from "react";
-import todoService from "../services/todoService";
 import { router } from "expo-router";
+import { useState } from "react";
+import { Button, Text, TextInput, View } from "react-native";
+import todoService from "../services/todoService";
 
 
 function TodoAdd() {
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [todoTitle, setTodoTitle] = useState("");
     const [todoDescription, setTodoDescription] = useState("");
 
@@ -16,12 +17,13 @@ const addTodo = async () => {
         }
 
     } catch (error) {
-        console.error("Erreur lors de l'ajout du todo :", error);
+        setErrorMessage("Erreur Todo Add : " + error);
     }
 };
 
     return(
         <View>
+            {errorMessage && <Text style={{ color: 'red' }}>{errorMessage}</Text>}
             <View>
                 <Text>Titre</Text>
                 <TextInput placeholder="..." value={todoTitle} onChangeText={setTodoTitle} />

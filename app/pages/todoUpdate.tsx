@@ -1,11 +1,12 @@
-import { View,TextInput,Text, Switch,StyleSheet, Pressable } from "react-native";
+import { router } from "expo-router";
+import { useLocalSearchParams } from "expo-router/build/hooks";
 import { useEffect, useState } from "react";
+import { Pressable, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 import { Todo } from "../model/todo.model";
 import todoService from "../services/todoService";
-import { useLocalSearchParams } from "expo-router/build/hooks";
-import { router } from "expo-router";
 
 function TodoUpdate() {
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const { id } = useLocalSearchParams<{ id: string }>();
     const [todo, setTodo] = useState<Todo | null>(null);
 
@@ -20,7 +21,7 @@ function TodoUpdate() {
                     router.push("/pages/todos");
                 })
                 .catch((error) => {
-                    console.error("Error updating todo:", error);
+                    console.error("Error update todo:", error);
                 });
         }
     };
@@ -29,16 +30,21 @@ function TodoUpdate() {
         if (id) {
             todoService.getTodoById(id)
                 .then((response) => {
-                    setTodo(response);
-                    setTitle(response.title);
-                    setDescription(response.description);
-                    setCompleted(response.completed);
+                    if(response){
+                        setTodo(response);
+                        setTitle(response.title);
+                        setDescription(response.description);
+                        setCompleted(response.completed);
+                    }
+                }).catch((error) => {
+                    setErrorMessage("Error fetch todo: " + error);
                 });
         }
     }, [id]);
 
     return(
         <View style={styles.cardForm}>
+            {errorMessage && <Text style={{ color: 'red' }}>{errorMessage}</Text>}
             {todo && (
 
                 <View style={styles.cardFormInfo}>

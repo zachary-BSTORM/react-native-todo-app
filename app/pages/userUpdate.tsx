@@ -1,11 +1,12 @@
-import { View, TextInput,Button } from "react-native";
-import userService from "../services/userService";
-import { useEffect, useState } from "react";
 import { router } from "expo-router";
+import { useEffect, useState } from "react";
+import { Button, TextInput, View,Text } from "react-native";
 import { User } from "../model/user.model";
+import userService from "../services/userService";
 
 
 function UserUpdate() {
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [user, setUser] = useState<User>()
 
     const [username, setUsername] = useState(user?.username || "");
@@ -19,7 +20,7 @@ function UserUpdate() {
                 router.push("/pages/userDetails");
             })
             .catch((error) => {
-                console.error("Error updating user:", error);
+                setErrorMessage("Error updating user: " + error);
             });
         }
     };
@@ -30,11 +31,14 @@ function UserUpdate() {
                 setUser(user);
                 setUsername(user.username);
                 setEmail(user.email);
+            }).catch((error) => {
+                setErrorMessage("Error fetching user details: " + error);
             });
     }, []);
 
     return (
         <View>
+            {errorMessage && <Text style={{ color: 'red' }}>{errorMessage}</Text>}
             <TextInput placeholder="Username" value={username} onChangeText={setUsername} />
             <TextInput placeholder="Email" value={email} onChangeText={setEmail} />
             <Button title="Update" onPress={() => {submitUpdate()}} />

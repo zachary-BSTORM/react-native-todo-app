@@ -1,31 +1,39 @@
-import { Text,View,StyleSheet, Button } from "react-native";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
+import { Button, StyleSheet, Text, View } from "react-native";
+import useAuth from "../hooks/useAuth";
 import { User } from "../model/user.model";
 import userService from "../services/userService";
 
 function UserDetails(){
-    const [user,setUser] = useState<User|undefined>(undefined)
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const [userDetails, setUserDetails] = useState<User|undefined>(undefined);
+    const { user } = useAuth();
     
     useEffect(() => {
-        userService.getDetails()
-            .then((user) => {
-                
-                if(!user){
-                    router.push("/");
-                }
-                setUser(user);
-            });
-    }, []);
+        if (!user) {
+            router.push("/");
+            return;
+        }
 
-    if (!user) return null;
+        userService.getDetails()
+        .then((user) => {
+            setUserDetails(user);
+        })
+        .catch ((error) =>{
+        setErrorMessage("Error User Details :" + error);
+        });
+
+    }, [user]);
+
 
     return(
         <View style={styles.container}>
+            {errorMessage && <Text style={{ color: 'red' }}>{errorMessage}</Text>}
             <View style={styles.content}>
 
-                <Text style={styles.text}>Username: {user.username}</Text>
-                <Text style={styles.text}>Email: {user.email}</Text>
+                <Text style={styles.text}>Username: {userDetails?.username}</Text>
+                <Text style={styles.text}>Email: {userDetails?.email}</Text>
 
                 <Button title="Update User" onPress={() => router.push("/pages/userUpdate")} />
             

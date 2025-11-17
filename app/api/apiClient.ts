@@ -2,8 +2,8 @@
 // installer Axios : npm install axios
 // installer AsyncStorage : npm install @react-native-async-storage/async-storage
 // installer jwt-decode : npm install jwt-decode
-import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import axios from "axios";
 import { jwtDecode } from "jwt-decode";
 
 
@@ -22,8 +22,8 @@ const clearToken = async () => {
 }
 
 const apiClient = axios.create({
-    baseURL: 'http://192.168.0.41:8080/api',  // Ip locale : ipConfig
-    // baseURL: 'http://10.0.2.2:8080/api',
+    // baseURL: 'http://192.168.0.41:8080/api',  // Ip locale : ipConfig
+    baseURL: 'http://10.0.2.2:8080/api',
     headers: {
         "Content-type": "application/json"
     }

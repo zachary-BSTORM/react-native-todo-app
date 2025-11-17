@@ -1,6 +1,6 @@
-import { Todo } from "../model/todo.model";
-import { View,Text,Pressable,StyleSheet } from "react-native";
 import { router } from "expo-router";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Todo } from "../model/todo.model";
 import todoService from "../services/todoService";
 
 function TodoComponent({todo} : {todo: Todo}) {
@@ -65,12 +65,12 @@ const styles = StyleSheet.create({
         marginTop: 10,
     },
     buttonEdit:{
-        backgroundColor: "green",
+        backgroundColor: "#0188067f",
         padding: 10,
         borderRadius: 10,
     },
     buttonDelete:{
-        backgroundColor: "red",
+        backgroundColor: "#990b01aa",
         padding: 10,
         borderRadius: 10,
     }

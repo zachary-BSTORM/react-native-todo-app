@@ -1,7 +1,7 @@
-import { View, Text,Alert,Button } from 'react-native';
-import { useState } from 'react';
-import { CameraView } from 'expo-camera';
 import axios from 'axios';
+import { CameraView } from 'expo-camera';
+import { useState } from 'react';
+import { Alert, Button, Text, View } from 'react-native';
 import ProductCard from '../components/productCard';
 
 
@@ -9,6 +9,8 @@ import ProductCard from '../components/productCard';
 
 
 function ScanProduct() {
+
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // État pour savoir si un code a déjà été scanné
   const [scanned, setScanned] = useState(false);
@@ -37,7 +39,8 @@ function ScanProduct() {
       }
     } catch (error) {
       // Gestion des erreurs de l'API
-      Alert.alert('Erreur API', String(error));
+      setErrorMessage("Erreur Scan Product : " + error);
+      
       setProduct(null);
     }
   };
@@ -45,6 +48,8 @@ function ScanProduct() {
   return (
     <View>
         <Text>Scanner un produit</Text>
+        {errorMessage && <Text style={{ color: 'red' }}>{errorMessage}</Text>}
+
       {/* Afficher la caméra uniquement si aucun code n'a été scanné */}
       {!scanned && (
         <CameraView

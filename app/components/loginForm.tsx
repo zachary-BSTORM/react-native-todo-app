@@ -1,15 +1,22 @@
-import { View, Text,TextInput,Button,StyleSheet } from 'react-native';
-import useAuth from '../hooks/useAuth';
 import { useState } from 'react';
+import { Button, StyleSheet, Text, TextInput, View } from 'react-native';
+import useAuth from '../hooks/useAuth';
 
 function LoginForm() {
     const {login} = useAuth();
 
+
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
 
-    const submitForm = () => {
-        login(username, password);
+    const submitForm = async () => {
+        try {
+            setErrorMessage(null);
+            await login(username, password);
+        } catch (error) {
+            setErrorMessage("Erreur Login : " + (error instanceof Error ? error.message : "Une erreur est survenue"));
+        }
     }
     
   return (
@@ -18,6 +25,7 @@ function LoginForm() {
         <TextInput style={styles.input} placeholder="Email" value={username} onChangeText={setUsername} />
         <TextInput style={styles.input} placeholder="Mot de passe" secureTextEntry={true} value={password} onChangeText={setPassword} />
         <Button title="Se connecter" onPress={submitForm} />
+        {errorMessage && <Text style={{ color: 'red' }}>{errorMessage}</Text>}
     </View>
   )
 };
